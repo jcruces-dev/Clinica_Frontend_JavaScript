@@ -825,17 +825,18 @@ function listar_pac_no_registrado(){
                     }
                 },
                 { title: 'Usuario Creacion Reserva', data: "usuario_creacion_reserva", defaultContent: '' },
-                { 
-                    title: 'Fecha Reserva', 
-                    data: "fecha_reserva", 
-                    defaultContent: '', 
+                {
+                    title: 'Fecha Reserva',
+                    data: "fecha_reserva",
+                    defaultContent: '',
                     render: function(data, type, row) {
                         if (!data) return '';
-                        const fecha = new Date(data);
-                        const dia = String(fecha.getDate()).padStart(2, '0');
-                        const mes = String(fecha.getMonth() + 1).padStart(2, '0');
-                        const año = fecha.getFullYear();
-                        return `${dia}-${mes}-${año}`;
+                        const partes = String(data).split('T')[0].split('-');
+                        if (partes.length === 3) {
+                            const [anio, mes, dia] = partes;
+                            return `${dia.padStart(2, '0')}-${mes.padStart(2, '0')}-${anio}`;
+                        }
+                        return data;
                     }
                 },
                 { title: 'Hora Inicio', data: "hora_inicio", defaultContent: '' },

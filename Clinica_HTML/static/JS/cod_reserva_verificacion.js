@@ -190,7 +190,7 @@ function pagarDebitoReserva(){
             }
             //
             // axios.post(`https://jacruces91.pythonanywhere.com/reserva/pago_debito_reserva_index`, datos,{
-            axios.post(`${API_BASE_URL}/reserva/pago_debito_solo_reserva`, datos,{
+            axios.post(`${API_BASE_URL}/reserva/pago_debito_solo_reserva/`, datos,{
                 headers: {
                     //'Authorization': `Token ${token}`,
                     'Content-Type': 'application/json',

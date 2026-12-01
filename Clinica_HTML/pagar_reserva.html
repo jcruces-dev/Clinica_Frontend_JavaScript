@@ -1,503 +1,799 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Clínica BuenPaciente - Paga tu reserva médica de forma segura">
-    
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Clínica BuenPaciente - Paga tu reserva médica de forma segura"
+    />
+
     <!-- Bootstrap 5 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.15.10/dist/sweetalert2.min.css" rel="stylesheet">
-    
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/sweetalert2@11.15.10/dist/sweetalert2.min.css"
+      rel="stylesheet"
+    />
+
     <!-- DataTables (por si acaso) -->
-    <link rel="stylesheet" href="https://cdn.datatables.net/2.2.0/css/dataTables.bootstrap5.css">
-    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/3.0.3/css/responsive.bootstrap5.min.css">
-    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/3.1.2/css/buttons.bootstrap5.min.css">
-    
+    <link
+      rel="stylesheet"
+      href="https://cdn.datatables.net/2.2.0/css/dataTables.bootstrap5.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.datatables.net/responsive/3.0.3/css/responsive.bootstrap5.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.datatables.net/buttons/3.1.2/css/buttons.bootstrap5.min.css"
+    />
+
     <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
     <!-- Estilos personalizados -->
     <!-- **************************************************************************************************************** -->
     <!-- Estilos de todos los templates principales. -->
-    <link rel="stylesheet" href="./static/CSS/template_principales/whatsapp.css">
-    <link rel="stylesheet" href="./static/CSS/template_principales/chat_both.css">
-    <link rel="stylesheet" href="./static/CSS/pagar_reserva.css">
-    <link rel="stylesheet" href="./static/CSS/template_principales/footer.css">
+    <link
+      rel="stylesheet"
+      href="./static/CSS/template_principales/whatsapp.css"
+    />
+    <link
+      rel="stylesheet"
+      href="./static/CSS/template_principales/chat_both.css"
+    />
+    <link rel="stylesheet" href="./static/CSS/pagar_reserva.css" />
+    <link
+      rel="stylesheet"
+      href="./static/CSS/template_principales/footer.css"
+    />
     <!-- Fin Estilos de todos los templates principales. -->
     <!-- **************************************************************************************************************** -->
-    
+
     <title>Clínica BuenPaciente - Pagar Reserva</title>
-</head>
-<body>
+  </head>
+  <body>
     <!-- Navbar profesional (igual al index, login, escribenos) -->
     <nav class="navbar navbar-expand-lg fixed-top">
-        <div class="container">
-            <a class="navbar-brand" href="./index.html">
-                <i class="fas fa-clinic-medical me-2"></i>
-                Clínica BuenPaciente
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarScroll">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="./index.html">
-                            <i class="fas fa-home me-1"></i>Home
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="./index.html#quienes_somos">
-                            <i class="fas fa-users me-1"></i>¿Quiénes Somos?
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="./index.html#reserva_hora">
-                            <i class="fas fa-calendar-check me-1"></i>Reserva de Hora
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="./index.html#destacados">
-                            <i class="fas fa-star me-1"></i>Destacados
-                        </a>
-                    </li>
-                    <!-- <li class="nav-item">
+      <div class="container">
+        <a class="navbar-brand" href="./index.html">
+          <i class="fas fa-clinic-medical me-2"></i>
+          Clínica BuenPaciente
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarScroll"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarScroll">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="./index.html">
+                <i class="fas fa-home me-1"></i>Home
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="./index.html#quienes_somos">
+                <i class="fas fa-users me-1"></i>¿Quiénes Somos?
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="./index.html#reserva_hora">
+                <i class="fas fa-calendar-check me-1"></i>Reserva de Hora
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="./index.html#destacados">
+                <i class="fas fa-star me-1"></i>Destacados
+              </a>
+            </li>
+            <!-- <li class="nav-item">
                         <a class="nav-link" href="./static/Templates/Admin/template_admin.html">
                             <i class="fas fa-user-tie me-1"></i>Admin
                         </a>
                     </li> -->
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-                            <i class="fas fa-user me-1"></i>Mi Portal
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li>
-                                <a class="dropdown-item active" href="./registrar_paciente.html">
-                                    <i class="fas fa-user-plus me-2"></i>Regístrate
-                                </a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item" href="./login.html">
-                                    <i class="fas fa-sign-in-alt me-2"></i>Login
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="./escribenos.html">
-                            <span class="badge bg-warning text-dark">
-                                <i class="fas fa-envelope me-1"></i>Escríbenos
-                            </span>
-                        </a>
-                    </li>
-                    <!--  -->
-                    <li class="nav-item">
-                        <a class="nav-link active" href="./pagar_reserva.html">
-                            <span class="badge bg-info text-dark">
-                                <i class="fas fa-credit-card me-1"></i>Paga tu Reserva
-                            </span>
-                        </a>
-                    </li>
-                    <!--  -->
-                </ul>
-            </div>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                <i class="fas fa-user me-1"></i>Mi Portal
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a
+                    class="dropdown-item active"
+                    href="./registrar_paciente.html"
+                  >
+                    <i class="fas fa-user-plus me-2"></i>Regístrate
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./login.html">
+                    <i class="fas fa-sign-in-alt me-2"></i>Login
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="./escribenos.html">
+                <span class="badge bg-warning text-dark">
+                  <i class="fas fa-envelope me-1"></i>Escríbenos
+                </span>
+              </a>
+            </li>
+            <!--  -->
+            <li class="nav-item">
+              <a class="nav-link active" href="./pagar_reserva.html">
+                <span class="badge bg-info text-dark">
+                  <i class="fas fa-credit-card me-1"></i>Paga tu Reserva
+                </span>
+              </a>
+            </li>
+            <!--  -->
+          </ul>
         </div>
+      </div>
     </nav>
 
     <!-- Hero Section pequeña -->
     <section class="page-hero">
-        <div class="container">
-            <h1><i class="fas fa-credit-card me-3"></i>Pagar Reserva</h1>
-            <p>Ingresa tu código de reserva para realizar el pago de forma segura</p>
-        </div>
+      <div class="container">
+        <h1><i class="fas fa-credit-card me-3"></i>Pagar Reserva</h1>
+        <p>
+          Ingresa tu código de reserva para realizar el pago de forma segura
+        </p>
+      </div>
     </section>
 
     <!-- Stats Section (coherente con el index) -->
     <section class="stats-section">
-        <div class="container">
-            <div class="row g-4">
-                <div class="col-md-3 col-6">
-                    <div class="stat-item">
-                        <i class="fas fa-user-md stat-icon"></i>
-                        <div class="stat-number">50+</div>
-                        <div class="stat-label">Médicos Especialistas</div>
-                    </div>
-                </div>
-                <div class="col-md-3 col-6">
-                    <div class="stat-item">
-                        <i class="fas fa-procedures stat-icon"></i>
-                        <div class="stat-number">15</div>
-                        <div class="stat-label">Especialidades</div>
-                    </div>
-                </div>
-                <div class="col-md-3 col-6">
-                    <div class="stat-item">
-                        <i class="fas fa-smile stat-icon"></i>
-                        <div class="stat-number">10k+</div>
-                        <div class="stat-label">Pacientes Felices</div>
-                    </div>
-                </div>
-                <div class="col-md-3 col-6">
-                    <div class="stat-item">
-                        <i class="fas fa-clock stat-icon"></i>
-                        <div class="stat-number">24/7</div>
-                        <div class="stat-label">Atención de Urgencia</div>
-                    </div>
-                </div>
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-3 col-6">
+            <div class="stat-item">
+              <i class="fas fa-user-md stat-icon"></i>
+              <div class="stat-number">50+</div>
+              <div class="stat-label">Médicos Especialistas</div>
             </div>
+          </div>
+          <div class="col-md-3 col-6">
+            <div class="stat-item">
+              <i class="fas fa-procedures stat-icon"></i>
+              <div class="stat-number">15</div>
+              <div class="stat-label">Especialidades</div>
+            </div>
+          </div>
+          <div class="col-md-3 col-6">
+            <div class="stat-item">
+              <i class="fas fa-smile stat-icon"></i>
+              <div class="stat-number">10k+</div>
+              <div class="stat-label">Pacientes Felices</div>
+            </div>
+          </div>
+          <div class="col-md-3 col-6">
+            <div class="stat-item">
+              <i class="fas fa-clock stat-icon"></i>
+              <div class="stat-number">24/7</div>
+              <div class="stat-label">Atención de Urgencia</div>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- Sección de pago -->
     <section class="payment-section">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-6">
-                    <div class="payment-card">
-                        <h2><i class="fas fa-lock me-2"></i>Pago Seguro</h2>
-                        <div class="row g-3 align-items-center">
-                            <div class="col-12">
-                                <label for="cod_reserva" class="form-label">
-                                    <i class="fas fa-qrcode me-1"></i>Código de Reserva
-                                </label>
-                                <div class="input-group">
-                                    <span class="input-group-text bg-white border-2">
-                                        <i class="fas fa-hashtag text-primary"></i>
-                                    </span>
-                                    <input type="text" id="cod_reserva_index" class="form-control" 
-                                           placeholder="Ej: RES-2024-001" 
-                                           aria-describedby="codigoHelp" required>
-                                </div>
-                                <div id="codigoHelp" class="form-text text-muted">
-                                    Ingresa el código que recibiste al hacer tu reserva.
-                                </div>
-                            </div>
-                            <div class="col-12 mt-4 text-center">
-                                <button class="btn-verify btn-lg" onclick="enviar_cod_verificacion_index()">
-                                    <i class="fas fa-search me-2"></i>Verificar Código
-                                </button>
-                            </div>
-                        </div>
-                        
-                        <!-- Tarjetas de pago (ejemplo visual) -->
-                        <div class="row mt-5 pt-4 border-top">
-                            <div class="col-12 text-center mb-3">
-                                <small class="text-muted">Aceptamos todos los medios de pago</small>
-                            </div>
-                            <div class="col-12 d-flex justify-content-center gap-4">
-                                <i class="fab fa-cc-visa fa-2x text-primary"></i>
-                                <i class="fab fa-cc-mastercard fa-2x text-danger"></i>
-                                <i class="fab fa-cc-amex fa-2x text-info"></i>
-                                <i class="fab fa-cc-paypal fa-2x text-primary"></i>
-                                <i class="fas fa-money-bill-wave fa-2x text-success"></i>
-                            </div>
-                        </div>
-                    </div>
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-6">
+            <div class="payment-card">
+              <h2><i class="fas fa-lock me-2"></i>Pago Seguro</h2>
+              <div class="row g-3 align-items-center">
+                <div class="col-12">
+                  <label for="cod_reserva" class="form-label">
+                    <i class="fas fa-qrcode me-1"></i>Código de Reserva
+                  </label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-white border-2">
+                      <i class="fas fa-hashtag text-primary"></i>
+                    </span>
+                    <input
+                      type="text"
+                      id="cod_reserva_index"
+                      class="form-control"
+                      placeholder="Ej: RES-2024-001"
+                      aria-describedby="codigoHelp"
+                      required
+                    />
+                  </div>
+                  <div id="codigoHelp" class="form-text text-muted">
+                    Ingresa el código que recibiste al hacer tu reserva.
+                  </div>
                 </div>
+                <div class="col-12 mt-4 text-center">
+                  <button
+                    class="btn-verify btn-lg"
+                    onclick="enviar_cod_verificacion_index()"
+                  >
+                    <i class="fas fa-search me-2"></i>Verificar Código
+                  </button>
+                </div>
+              </div>
+
+              <!-- Tarjetas de pago (ejemplo visual) -->
+              <div class="row mt-5 pt-4 border-top">
+                <div class="col-12 text-center mb-3">
+                  <small class="text-muted"
+                    >Aceptamos todos los medios de pago</small
+                  >
+                </div>
+                <div class="col-12 d-flex justify-content-center gap-4">
+                  <i class="fab fa-cc-visa fa-2x text-primary"></i>
+                  <i class="fab fa-cc-mastercard fa-2x text-danger"></i>
+                  <i class="fab fa-cc-amex fa-2x text-info"></i>
+                  <i class="fab fa-cc-paypal fa-2x text-primary"></i>
+                  <i class="fas fa-money-bill-wave fa-2x text-success"></i>
+                </div>
+              </div>
             </div>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- Chat Bot (manteniendo tu estructura) -->
     <div class="chat-container" id="chatContainer">
-        <div class="chat-header" onclick="cerrar_chat()">
-            Asistente Virtual
-            <i class="fas fa-times"></i>
-        </div>
-        
-        <!-- ChatBot Inicio -->
-        <div class="chat-messages">
-            <!-- Mensaje Inicial del ChatBot. -->
-            <div style="display: none;" id="chat_inicial">
-                <div class="message bot-message">
-                    <i class="fas fa-robot me-2"></i>
-                    ¡Hola! ¿Qué necesitas? Selecciona una opción para ayudarte... 😊
-                </div>
-                <!-- Creamos un Input para la opción de solo escribir en el ChatBot. -->
-                 <input type="hidden" id ="input_opcion_inicial_chatbot" value="0" name="">
-                <!-- Creamos un Input para la opción de solo escribir en el ChatBot. -->
-                <div class="message user-message">
-                    <span class="badge text-bg-primary">
-                        <a class="text-white text-decoration-none" href="./registrar_paciente.html">
-                            <i class="fas fa-user-plus me-1"></i>Registrarme
-                        </a>
-                    </span>
-                    <span class="badge text-bg-success">
-                        <a class="text-white text-decoration-none" href="./index.html#reserva_hora">
-                            <i class="fas fa-calendar-check me-1"></i>Reservar Hora
-                        </a>
-                    </span>
-                    <span class="badge text-bg-secondary">
-                        <a class="text-white text-decoration-none" href="./login.html">
-                            <i class="fas fa-sign-in-alt me-1"></i>Login
-                        </a>
-                    </span>
-                    <!-- Agregar más contenido al ChatBot. -->
-                    <span class="badge text-bg-warning">
-                        <a class="text-black text-decoration-none" href="#" onclick="opcionInformacionReserva()">
-                            <i class="fa-solid fa-circle-info me-1"></i>Info Reserva
-                        </a>
-                    </span>
-                    <!-- Fin Agregar más contenido al ChatBot. -->
-                    <!-- Agregar más contenido al ChatBot. -->
-                    <span class="badge text-bg-danger">
-                        <a class="text-white text-decoration-none" href="#" onclick="opcionCancelarReserva()">
-                            <i class="fa-regular fa-calendar-xmark me-1"></i>Cancelar Reserva
-                        </a>
-                    </span>
-                    <!-- Fin Agregar más contenido al ChatBot. -->
-                </div>
-            </div>
-            <!-- Fin Mensaje Inicial del ChatBot. -->
+      <div class="chat-header" onclick="cerrar_chat()">
+        Asistente Virtual
+        <i class="fas fa-times"></i>
+      </div>
 
-            <!-- Inicio mensaje INFORMACIÓN RESERVA. -->
-            <div style="display: none;" id="chat_informacion_reserva">
-                <div class="message bot-message">
-                    <i class="fas fa-robot me-2"></i>
-                    Ingrese el Código de la Reserva o Cita en el Chat para obtener la información... 😊
-                </div>
-                <!-- Este div es para crear un elemento input hidden. -->
-                <div style="display: none;" id="div_hidden_reserva">
-
-                </div>
-                <button type="button" id="boton_cancelar_info_reserva_chatbot" onclick="boton_cancelar_info_reserva_chatbot()" class="btn btn-outline-danger mb-2"><i class="fa-solid fa-delete-left"></i> Cancelar Operación</button>
-                <!-- Fin div input hidden información reserva. -->
-            </div>
-            <!-- FIN mensaje INFORMACIÓN RESERVA. -->
-            <!-- Inicio mensaje CANCELAR RESERVA. -->
-            <div style="display: none;" id="chat_cancelar_reserva">
-                <div class="message bot-message">
-                    <i class="fas fa-robot me-2"></i>
-                    ingrese el Código de la Reserva o Cita en el Chat para realizar la anulación... 😊
-                </div>
-                <div style="display: none;" id="div_hidden_cancelar_reserva">
-
-                </div>
-                <button type="button" id="boton_cancelar_reserva_chatbot" onclick="cancelar_reserva_chatbot()" class="btn btn-outline-danger mb-2"><i class="fa-solid fa-delete-left"></i> Cancelar Operación</button>
-            </div>
-            <!-- FIN mensaje INFORMACIÓN RESERVA. -->
-            <div class="message bot-message typing-indicator" id="typingIndicator">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+      <!-- ChatBot Inicio -->
+      <div class="chat-messages">
+        <!-- Mensaje Inicial del ChatBot. -->
+        <div style="display: none" id="chat_inicial">
+          <div class="message bot-message">
+            <i class="fas fa-robot me-2"></i>
+            ¡Hola! ¿Qué necesitas? Selecciona una opción para ayudarte... 😊
+          </div>
+          <!-- Creamos un Input para la opción de solo escribir en el ChatBot. -->
+          <input
+            type="hidden"
+            id="input_opcion_inicial_chatbot"
+            value="0"
+            name=""
+          />
+          <!-- Creamos un Input para la opción de solo escribir en el ChatBot. -->
+          <div class="message user-message">
+            <span class="badge text-bg-primary">
+              <a
+                class="text-white text-decoration-none"
+                href="./registrar_paciente.html"
+              >
+                <i class="fas fa-user-plus me-1"></i>Registrarme
+              </a>
+            </span>
+            <span class="badge text-bg-success">
+              <a
+                class="text-white text-decoration-none"
+                href="./index.html#reserva_hora"
+              >
+                <i class="fas fa-calendar-check me-1"></i>Reservar Hora
+              </a>
+            </span>
+            <span class="badge text-bg-secondary">
+              <a class="text-white text-decoration-none" href="./login.html">
+                <i class="fas fa-sign-in-alt me-1"></i>Login
+              </a>
+            </span>
+            <!-- Agregar más contenido al ChatBot. -->
+            <span class="badge text-bg-warning">
+              <a
+                class="text-black text-decoration-none"
+                href="#"
+                onclick="opcionInformacionReserva()"
+              >
+                <i class="fa-solid fa-circle-info me-1"></i>Info Reserva
+              </a>
+            </span>
+            <!-- Fin Agregar más contenido al ChatBot. -->
+            <!-- Agregar más contenido al ChatBot. -->
+            <span class="badge text-bg-danger">
+              <a
+                class="text-white text-decoration-none"
+                href="#"
+                onclick="opcionCancelarReserva()"
+              >
+                <i class="fa-regular fa-calendar-xmark me-1"></i>Cancelar
+                Reserva
+              </a>
+            </span>
+            <!-- Fin Agregar más contenido al ChatBot. -->
+          </div>
         </div>
-        <!-- Fin al ChatBot de Inicio. -->
-        
-        <div class="chat-input">
-            <input type="text" id="pregunta_usuario" placeholder="Escribe tu mensaje...">
-            <button id="mensaje_usuario" class="btn" onclick="respuesta_chatBot()">
-                <i class="fas fa-paper-plane"></i>
-            </button>
+        <!-- Fin Mensaje Inicial del ChatBot. -->
+
+        <!-- Inicio mensaje INFORMACIÓN RESERVA. -->
+        <div style="display: none" id="chat_informacion_reserva">
+          <div class="message bot-message">
+            <i class="fas fa-robot me-2"></i>
+            Ingrese el Código de la Reserva o Cita en el Chat para obtener la
+            información... 😊
+          </div>
+          <!-- Este div es para crear un elemento input hidden. -->
+          <div style="display: none" id="div_hidden_reserva"></div>
+          <button
+            type="button"
+            id="boton_cancelar_info_reserva_chatbot"
+            onclick="boton_cancelar_info_reserva_chatbot()"
+            class="btn btn-outline-danger mb-2"
+          >
+            <i class="fa-solid fa-delete-left"></i> Cancelar Operación
+          </button>
+          <!-- Fin div input hidden información reserva. -->
         </div>
+        <!-- FIN mensaje INFORMACIÓN RESERVA. -->
+        <!-- Inicio mensaje CANCELAR RESERVA. -->
+        <div style="display: none" id="chat_cancelar_reserva">
+          <div class="message bot-message">
+            <i class="fas fa-robot me-2"></i>
+            ingrese el Código de la Reserva o Cita en el Chat para realizar la
+            anulación... 😊
+          </div>
+          <div style="display: none" id="div_hidden_cancelar_reserva"></div>
+          <button
+            type="button"
+            id="boton_cancelar_reserva_chatbot"
+            onclick="cancelar_reserva_chatbot()"
+            class="btn btn-outline-danger mb-2"
+          >
+            <i class="fa-solid fa-delete-left"></i> Cancelar Operación
+          </button>
+        </div>
+        <!-- FIN mensaje INFORMACIÓN RESERVA. -->
+        <div class="message bot-message typing-indicator" id="typingIndicator">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+      <!-- Fin al ChatBot de Inicio. -->
+
+      <div class="chat-input">
+        <input
+          type="text"
+          id="pregunta_usuario"
+          placeholder="Escribe tu mensaje..."
+        />
+        <button id="mensaje_usuario" class="btn" onclick="respuesta_chatBot()">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
     </div>
-    
+
     <!-- Burbuja para abrir el chat -->
     <div class="chat-header-abrir" id="chatBubble" onclick="abrirChat()">
-        <i class="fas fa-comment"></i>
+      <i class="fas fa-comment"></i>
     </div>
 
     <!-- WhatsApp Button -->
-    <a href="https://wa.me/569XXXXXXXX?text=Hola!%20Vengo%20de%20la%20web%20y%20tengo%20una%20consulta" 
-       class="whatsapp-float" 
-       target="_blank" 
-       rel="noopener noreferrer">
-        <span class="whatsapp-text">¿Tienes dudas? Escríbenos</span>
-        <i class="fab fa-whatsapp whatsapp-icon"></i>
+    <a
+      href="https://wa.me/569XXXXXXXX?text=Hola!%20Vengo%20de%20la%20web%20y%20tengo%20una%20consulta"
+      class="whatsapp-float"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span class="whatsapp-text">¿Tienes dudas? Escríbenos</span>
+      <i class="fab fa-whatsapp whatsapp-icon"></i>
     </a>
 
     <!-- Modal para mostrar la info de la reserva a pagar en el INDEX. -->
-    <div class="modal fade" id="modal_pagar_reserva_index" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                    <div class="modal-header" style="background: #1e3c72; color: white;">
-                        <h5 class="modal-title"><i class="fas fa-file-invoice me-2"></i>Resumen de tu Reserva</h5>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body" style="background: #f8f9fa;">
-                        <div class="row">
-                            <!-- Input hidden con el cod de la reserva. -->
-                            <input type="hidden" id="cod_reserva_pagar">
-                            <!--  -->
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label fw-bold">Nombre Completo</label>
-                                <input type="text" class="form-control" id="pagar_index_cita_reserva_nombre" readonly>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label fw-bold">Email</label>
-                                <input type="email" class="form-control" id="pagar_index_cita_reserva_email" readonly>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label fw-bold">RUT</label>
-                                <input type="text" class="form-control" id="pagar_index_cita_reserva_rut" readonly>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label fw-bold">Especialidad</label>
-                                <input type="text" class="form-control" id="pagar_index_cita_reserva_esp" readonly>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label fw-bold">Valor</label>
-                                <input type="text" class="form-control" id="pagar_index_cita_reserva_valor_esp" readonly>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label fw-bold">Clínica</label>
-                                <input type="text" class="form-control" id="pagar_index_cita_reserva_nombre_clinica" readonly>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label fw-bold">Dirección</label>
-                                <input type="text" class="form-control" id="pagar_index_cita_reserva_direccion_clinica" readonly>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label fw-bold">Comuna</label>
-                                <input type="text" class="form-control" id="pagar_index_cita_reserva_comuna_clinica" readonly>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label fw-bold">Médico</label>
-                                <input type="text" class="form-control" id="pagar_index_cita_reserva_nombre_doctor" readonly>
-                            </div>
-                            <div class="col-md-4 mb-3">
-                                <label class="form-label fw-bold">Fecha</label>
-                                <input type="text" class="form-control" id="pagar_index_cita_reserva_fecha" readonly>
-                            </div>
-                            <div class="col-md-4 mb-3">
-                                <label class="form-label fw-bold">Hora Inicio</label>
-                                <input type="text" class="form-control" id="pagar_index_cita_reserva_hora_inicio" readonly>
-                            </div>
-                            <div class="col-md-4 mb-3">
-                                <label class="form-label fw-bold">Hora Término</label>
-                                <input type="text" class="form-control" id="pagar_index_cita_reserva_hora_termino" readonly>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label fw-bold">Reserva Pagada</label>
-                                <input type="text" class="form-control" id="pagar_index_cita_reserva_pagada" readonly>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label fw-bold">Estado Reserva</label>
-                                <input type="text" class="form-control" id="pagar_index_cita_reserva_estado" readonly>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="modal-footer" style="background: #1e3c72;">
-                        <button type="button" class="btn btn-light" onclick="cancelar_pago()" data-bs-dismiss="modal">Cancelar</button>
-                        <button type="button" class="btn" style="background: #ffd700; color: #1e3c72; font-weight: 600;" onclick="pagarDebitoReserva()">
-                            <i class="fas fa-credit-card me-2"></i>Débito
-                        </button>
-                        <button type="button" class="btn" style="background: #ffd700; color: #1e3c72; font-weight: 600;" onclick="creditoReservaCuota()">
-                            <i class="fas fa-credit-card me-2"></i>Crédito
-                        </button>
-                    </div>
-                    <div class="modal-footer" id="lista_cuota" style="background: #1e3c72; display: none; justify-content: center;">
-                        <div class="d-flex gap-3 align-items-center">
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="cuota_solo_pago" id="cuota_index_1" value="3">
-                                <label class="form-check-label text-white" for="cuota_index_1">3 Cuotas</label>
-                            </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="cuota_solo_pago" id="cuota_index_2" value="6">
-                                <label class="form-check-label text-white" for="cuota_index_2">6 Cuotas</label>
-                            </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="cuota_solo_pago" id="cuota_index_3" value="9">
-                                <label class="form-check-label text-white" for="cuota_index_3">9 Cuotas</label>
-                            </div>
-                            <button type="button" class="btn btn-success" id="pagar_index" onclick="pagar_solo_reserva_credito()">
-                                Pagar
-                            </button>
-                        </div>
-                    </div>
-                </div>
+    <div
+      class="modal fade"
+      id="modal_pagar_reserva_index"
+      data-bs-backdrop="static"
+      data-bs-keyboard="false"
+      tabindex="-1"
+      aria-labelledby="staticBackdropLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header" style="background: #1e3c72; color: white">
+            <h5 class="modal-title">
+              <i class="fas fa-file-invoice me-2"></i>Resumen de tu Reserva
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body" style="background: #f8f9fa">
+            <div class="row">
+              <!-- Input hidden con el cod de la reserva. -->
+              <input type="hidden" id="cod_reserva_pagar" />
+              <!--  -->
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Nombre Completo</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="pagar_index_cita_reserva_nombre"
+                  readonly
+                />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Email</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="pagar_index_cita_reserva_email"
+                  readonly
+                />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">RUT</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="pagar_index_cita_reserva_rut"
+                  readonly
+                />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Especialidad</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="pagar_index_cita_reserva_esp"
+                  readonly
+                />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Valor</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="pagar_index_cita_reserva_valor_esp"
+                  readonly
+                />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Clínica</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="pagar_index_cita_reserva_nombre_clinica"
+                  readonly
+                />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Dirección</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="pagar_index_cita_reserva_direccion_clinica"
+                  readonly
+                />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Comuna</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="pagar_index_cita_reserva_comuna_clinica"
+                  readonly
+                />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Médico</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="pagar_index_cita_reserva_nombre_doctor"
+                  readonly
+                />
+              </div>
+              <div class="col-md-4 mb-3">
+                <label class="form-label fw-bold">Fecha</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="pagar_index_cita_reserva_fecha"
+                  readonly
+                />
+              </div>
+              <div class="col-md-4 mb-3">
+                <label class="form-label fw-bold">Hora Inicio</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="pagar_index_cita_reserva_hora_inicio"
+                  readonly
+                />
+              </div>
+              <div class="col-md-4 mb-3">
+                <label class="form-label fw-bold">Hora Término</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="pagar_index_cita_reserva_hora_termino"
+                  readonly
+                />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Reserva Pagada</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="pagar_index_cita_reserva_pagada"
+                  readonly
+                />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Estado Reserva</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="pagar_index_cita_reserva_estado"
+                  readonly
+                />
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer" style="background: #1e3c72">
+            <button
+              type="button"
+              class="btn btn-light"
+              onclick="cancelar_pago()"
+              data-bs-dismiss="modal"
+            >
+              Cancelar
+            </button>
+            <button
+              type="button"
+              class="btn"
+              style="background: #ffd700; color: #1e3c72; font-weight: 600"
+              onclick="pagarDebitoReserva()"
+            >
+              <i class="fas fa-credit-card me-2"></i>Débito
+            </button>
+            <button
+              type="button"
+              class="btn"
+              style="background: #ffd700; color: #1e3c72; font-weight: 600"
+              onclick="creditoReservaCuota()"
+            >
+              <i class="fas fa-credit-card me-2"></i>Crédito
+            </button>
+          </div>
+          <div
+            class="modal-footer"
+            id="lista_cuota"
+            style="background: #1e3c72; display: none; justify-content: center"
+          >
+            <div class="d-flex gap-3 align-items-center">
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="cuota_solo_pago"
+                  id="cuota_index_1"
+                  value="3"
+                />
+                <label class="form-check-label text-white" for="cuota_index_1"
+                  >3 Cuotas</label
+                >
+              </div>
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="cuota_solo_pago"
+                  id="cuota_index_2"
+                  value="6"
+                />
+                <label class="form-check-label text-white" for="cuota_index_2"
+                  >6 Cuotas</label
+                >
+              </div>
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="cuota_solo_pago"
+                  id="cuota_index_3"
+                  value="9"
+                />
+                <label class="form-check-label text-white" for="cuota_index_3"
+                  >9 Cuotas</label
+                >
+              </div>
+              <button
+                type="button"
+                class="btn btn-success"
+                id="pagar_index"
+                onclick="pagar_solo_reserva_credito()"
+              >
+                Pagar
+              </button>
+            </div>
+          </div>
         </div>
+      </div>
     </div>
     <!-- Fin Modal para mostrar la info de la reserva a pagar en el INDEX. -->
 
     <!-- Footer mejorado -->
     <footer class="footer">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-4 col-md-6">
-                    <div class="single_footer">
-                        <h4><i class="fas fa-clinic-medical me-2"></i>Clínica BuenPaciente</h4>
-                        <p class="text-white-50">Brindando atención médica de excelencia desde 1995. Comprometidos con tu salud y bienestar.</p>
-                        <div class="mt-4">
-                            <p class="text-white-50">
-                                <i class="fas fa-map-marker-alt me-2"></i>Av. Principal 123, Santiago
-                            </p>
-                            <p class="text-white-50">
-                                <i class="fas fa-phone me-2"></i>+56 2 2345 6789
-                            </p>
-                            <p class="text-white-50">
-                                <i class="fas fa-envelope me-2"></i>contacto@clinicabuenpaciente.cl
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="col-lg-2 col-md-6">
-                    <div class="single_footer">
-                        <h4>Servicios</h4>
-                        <ul>
-                            <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Consultas Médicas</a></li>
-                            <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Especialidades</a></li>
-                            <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Exámenes</a></li>
-                            <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Urgencias 24/7</a></li>
-                            <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Telemedicina</a></li>
-                        </ul>
-                    </div>
-                </div>
-                
-                <div class="col-lg-2 col-md-6">
-                    <div class="single_footer">
-                        <h4>Enlaces Rápidos</h4>
-                        <ul>
-                            <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Sobre Nosotros</a></li>
-                            <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Equipo Médico</a></li>
-                            <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Convenios</a></li>
-                            <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Preguntas Frecuentes</a></li>
-                            <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Contacto</a></li>
-                        </ul>
-                    </div>
-                </div>
-                
-                <div class="col-lg-4 col-md-6">
-                    <div class="single_footer">
-                        <h4>Suscríbete</h4>
-                        <p class="text-white-50">Recibe noticias y promociones exclusivas</p>
-                        <div class="signup_form">
-                            <form action="#" class="subscribe">
-                                <input type="email" class="subscribe__input" placeholder="Tu correo electrónico">
-                                <button type="button" class="subscribe__btn">
-                                    <i class="fas fa-paper-plane me-2"></i>Suscribirme
-                                </button>
-                            </form>
-                        </div>
-                        <div class="social_profile mt-4">
-                            <ul>
-                                <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
-                                <li><a href="#"><i class="fab fa-twitter"></i></a></li>
-                                <li><a href="#"><i class="fab fa-instagram"></i></a></li>
-                                <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
-                                <li><a href="#"><i class="fab fa-youtube"></i></a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 col-md-6">
+            <div class="single_footer">
+              <h4>
+                <i class="fas fa-clinic-medical me-2"></i>Clínica BuenPaciente
+              </h4>
+              <p class="text-white-50">
+                Brindando atención médica de excelencia desde 1995.
+                Comprometidos con tu salud y bienestar.
+              </p>
+              <div class="mt-4">
+                <p class="text-white-50">
+                  <i class="fas fa-map-marker-alt me-2"></i>Av. Principal 123,
+                  Santiago
+                </p>
+                <p class="text-white-50">
+                  <i class="fas fa-phone me-2"></i>+56 2 2345 6789
+                </p>
+                <p class="text-white-50">
+                  <i class="fas fa-envelope me-2"></i
+                  >contacto@clinicabuenpaciente.cl
+                </p>
+              </div>
             </div>
-            
-            <div class="row">
-                <div class="col-12">
-                    <div class="copyright">
-                        <p class="mb-0">
-                            © 2024 Clínica BuenPaciente. Todos los derechos reservados. 
-                            | Diseñado con <i class="fas fa-heart text-danger"></i> para nuestros pacientes
-                        </p>
-                    </div>
-                </div>
+          </div>
+
+          <div class="col-lg-2 col-md-6">
+            <div class="single_footer">
+              <h4>Servicios</h4>
+              <ul>
+                <li>
+                  <a href="#"
+                    ><i class="fas fa-chevron-right me-2"></i>Consultas
+                    Médicas</a
+                  >
+                </li>
+                <li>
+                  <a href="#"
+                    ><i class="fas fa-chevron-right me-2"></i>Especialidades</a
+                  >
+                </li>
+                <li>
+                  <a href="#"
+                    ><i class="fas fa-chevron-right me-2"></i>Exámenes</a
+                  >
+                </li>
+                <li>
+                  <a href="#"
+                    ><i class="fas fa-chevron-right me-2"></i>Urgencias 24/7</a
+                  >
+                </li>
+                <li>
+                  <a href="#"
+                    ><i class="fas fa-chevron-right me-2"></i>Telemedicina</a
+                  >
+                </li>
+              </ul>
             </div>
+          </div>
+
+          <div class="col-lg-2 col-md-6">
+            <div class="single_footer">
+              <h4>Enlaces Rápidos</h4>
+              <ul>
+                <li>
+                  <a href="#"
+                    ><i class="fas fa-chevron-right me-2"></i>Sobre Nosotros</a
+                  >
+                </li>
+                <li>
+                  <a href="#"
+                    ><i class="fas fa-chevron-right me-2"></i>Equipo Médico</a
+                  >
+                </li>
+                <li>
+                  <a href="#"
+                    ><i class="fas fa-chevron-right me-2"></i>Convenios</a
+                  >
+                </li>
+                <li>
+                  <a href="#"
+                    ><i class="fas fa-chevron-right me-2"></i>Preguntas
+                    Frecuentes</a
+                  >
+                </li>
+                <li>
+                  <a href="#"
+                    ><i class="fas fa-chevron-right me-2"></i>Contacto</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="single_footer">
+              <h4>Suscríbete</h4>
+              <p class="text-white-50">
+                Recibe noticias y promociones exclusivas
+              </p>
+              <div class="signup_form">
+                <form action="#" class="subscribe">
+                  <input
+                    type="email"
+                    class="subscribe__input"
+                    placeholder="Tu correo electrónico"
+                  />
+                  <button type="button" class="subscribe__btn">
+                    <i class="fas fa-paper-plane me-2"></i>Suscribirme
+                  </button>
+                </form>
+              </div>
+              <div class="social_profile mt-4">
+                <ul>
+                  <li>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                  </li>
+                  <li>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                  </li>
+                  <li>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                  </li>
+                  <li>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                  </li>
+                  <li>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
+
+        <div class="row">
+          <div class="col-12">
+            <div class="copyright">
+              <p class="mb-0">
+                © 2024 Clínica BuenPaciente. Todos los derechos reservados. |
+                Diseñado con <i class="fas fa-heart text-danger"></i> para
+                nuestros pacientes
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
     </footer>
 
     <!-- Scripts -->
@@ -513,7 +809,10 @@
     <script src="https://cdn.datatables.net/buttons/3.1.2/js/buttons.html5.min.js"></script>
     <script src="https://cdn.datatables.net/buttons/3.1.2/js/buttons.print.min.js"></script>
     <script src="https://cdn.datatables.net/responsive/3.0.3/js/dataTables.responsive.min.js"></script>
+    <!--  -->
+    <script src="./static/JS/config.js"></script>
     <script src="./static/JS/chatBot/chat_bot.js"></script>
     <script src="./static/JS/cod_reserva_verificacion.js"></script>
-</body>
+    <!--  -->
+  </body>
 </html>

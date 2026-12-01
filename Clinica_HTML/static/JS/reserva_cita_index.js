@@ -47,7 +47,7 @@ function clinica_disp() {
     // Mostrar indicador de carga (opcional)
     selectClinica.innerHTML = defaultOption + '<option disabled>Cargando clínicas...</option>';
     
-    axios.get(`${API_BASE_URL}/reserva/listar_clinica_index`)
+    axios.get(`${API_BASE_URL}/reserva/listar_clinica_index/`)
     .then(function (response) {
         // Verificar que la respuesta sea válida
         if (!response.data || !response.data.list_clinica || !Array.isArray(response.data.list_clinica)) {
@@ -252,7 +252,7 @@ function calendario_reserva_index(){
     // INICIALIZACIÓN ÚNICA DEL CALENDARIO.
     var calendarEl = document.getElementById('calendar_index');
     // https://jacruces91.pythonanywhere.com/reserva/reserva_paciente_index
-    let request_calendar = `https://jacruces91.pythonanywhere.com/reserva/reserva_paciente_index`
+    let request_calendar = `${API_BASE_URL}/reserva/reserva_paciente_index/`
     if (calendar) {
          // Destruye la instancia actual
         calendar.destroy();
