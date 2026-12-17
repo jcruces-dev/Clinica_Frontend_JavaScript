@@ -3092,7 +3092,13 @@ function panel_pacientes(){
                         render: function(data, type, row) {
                             return  '<button type="button" data-id="'+row.id_usuario+'"  id="btn_editar_pac_adm" onclick="editar_paciente('+row.id_usuario+', \''+row.username+'\', \''+row.email+'\', \''+row.primer_nombre+'\', \''+row.segundo_nombre+'\', \''+row.ap_paterno+'\', \''+row.ap_materno+'\',\''+row.edad+'\', \''+row.sexo+'\', \''+row.rut+'\', \''+row.fono+'\', \''+escapeQuotes(row.region)+'\', \''+row.comuna+'\', \''+row.vivienda+'\', \''+row.num_vivienda+'\')" class="btn btn-warning btn-sm editar-btn">Editar</button> ' +
                                     '<button type="button" data-id="'+row.id_usuario+'" id="btn_borrar_pac_adm" onclick="borrar_user_paciente('+row.id_usuario+', \''+row.primer_nombre+'\', \''+row.segundo_nombre+'\', \''+row.ap_paterno+'\', \''+row.ap_materno+'\')" class="btn btn-danger btn-sm borrar-btn">Borrar</button> ' +
-                                    '<button type="button" data-id="'+row.id_usuario+'" id="btn_historial_pac_adm" onclick="historial_user_paciente('+row.id_usuario+', \''+row.primer_nombre+'\', \''+row.segundo_nombre+'\', \''+row.ap_paterno+'\', \''+row.ap_materno+'\')" class="btn btn-info btn-sm ">Historial Citas</button> ';
+                                    '<button type="button" data-id="'+row.id_usuario+'" id="btn_historial_pac_adm" onclick="historial_user_paciente('+row.id_usuario+', \''+row.primer_nombre+'\', \''+row.segundo_nombre+'\', \''+row.ap_paterno+'\', \''+row.ap_materno+'\')" class="btn btn-info btn-sm ">Historial Citas</button> ' +
+                                    `<div class="form-check">
+                                        <input class="form-check-input check-reserva" type="checkbox" value="${row.id_usuario}" data-nombre_paciente="${row.primer_nombre} ${row.segundo_nombre} ${row.ap_paterno} ${row.ap_materno}" data-fk_usuario="${row.id_usuario}" id="check_${row.id_usuario}">
+                                        <label class="form-check-label" for="check_${row.id_usuario}">
+                                            Crear Reserva
+                                        </label>
+                                    </div>`;
                         }
                     },
                 ],
@@ -3449,7 +3455,14 @@ function adm_registrar_paciente(){
                         render: function(data, type, row) {
                             return  '<button type="button" data-id="'+row.id_usuario+'"  id="btn_editar_pac_adm" onclick="editar_paciente('+row.id_usuario+', \''+row.username+'\', \''+row.email+'\', \''+row.primer_nombre+'\', \''+row.segundo_nombre+'\', \''+row.ap_paterno+'\', \''+row.ap_materno+'\',\''+row.edad+'\', \''+row.sexo+'\', \''+row.rut+'\', \''+row.fono+'\', \''+escapeQuotes(row.region)+'\', \''+row.comuna+'\', \''+row.vivienda+'\', \''+row.num_vivienda+'\')" class="btn btn-warning btn-sm editar-btn">Editar</button> ' +
                                     '<button type="button" data-id="'+row.id_usuario+'" id="btn_borrar_pac_adm" onclick="borrar_user_paciente('+row.id_usuario+', \''+row.primer_nombre+'\', \''+row.segundo_nombre+'\', \''+row.ap_paterno+'\', \''+row.ap_materno+'\')" class="btn btn-danger btn-sm borrar-btn">Borrar</button> ' +
-                                    '<button type="button" data-id="'+row.id_usuario+'" id="btn_historial_pac_adm" onclick="historial_user_paciente('+row.id_usuario+', \''+row.primer_nombre+'\', \''+row.segundo_nombre+'\', \''+row.ap_paterno+'\', \''+row.ap_materno+'\')" class="btn btn-info btn-sm ">Historial Citas</button> ';
+                                    '<button type="button" data-id="'+row.id_usuario+'" id="btn_historial_pac_adm" onclick="historial_user_paciente('+row.id_usuario+', \''+row.primer_nombre+'\', \''+row.segundo_nombre+'\', \''+row.ap_paterno+'\', \''+row.ap_materno+'\')" class="btn btn-info btn-sm ">Historial Citas</button> ' +
+                                    `<div class="form-check">
+                                        <input class="form-check-input check-reserva" type="checkbox" value="${row.id_usuario}" data-nombre_paciente="${row.primer_nombre} ${row.segundo_nombre} ${row.ap_paterno} ${row.ap_materno}" data-fk_usuario="${row.id_usuario}" id="check_${row.id_usuario}">
+                                        <label class="form-check-label" for="check_${row.id_usuario}">
+                                            Crear Reserva
+                                        </label>
+                                    </div>`;
+                                    
                         }
                     },
                 ],
@@ -3747,7 +3760,14 @@ function edit_panel_adm_paciente(){
                         render: function(data, type, row) {
                             return  '<button type="button" data-id="'+row.id_usuario+'"  id="btn_editar_pac_adm" onclick="editar_paciente('+row.id_usuario+', \''+row.username+'\', \''+row.email+'\', \''+row.primer_nombre+'\', \''+row.segundo_nombre+'\', \''+row.ap_paterno+'\', \''+row.ap_materno+'\',\''+row.edad+'\', \''+row.sexo+'\', \''+row.rut+'\', \''+row.fono+'\', \''+escapeQuotes(row.region)+'\', \''+row.comuna+'\', \''+row.vivienda+'\', \''+row.num_vivienda+'\')" class="btn btn-warning btn-sm editar-btn">Editar</button> ' +
                                     '<button type="button" data-id="'+row.id_usuario+'" id="btn_borrar_pac_adm" onclick="borrar_user_paciente('+row.id_usuario+', \''+row.primer_nombre+'\', \''+row.segundo_nombre+'\', \''+row.ap_paterno+'\', \''+row.ap_materno+'\')" class="btn btn-danger btn-sm borrar-btn">Borrar</button> ' +
-                                    '<button type="button" data-id="'+row.id_usuario+'" id="btn_historial_pac_adm" onclick="historial_user_paciente('+row.id_usuario+', \''+row.primer_nombre+'\', \''+row.segundo_nombre+'\', \''+row.ap_paterno+'\', \''+row.ap_materno+'\')" class="btn btn-info btn-sm ">Historial Citas</button> ';
+                                    '<button type="button" data-id="'+row.id_usuario+'" id="btn_historial_pac_adm" onclick="historial_user_paciente('+row.id_usuario+', \''+row.primer_nombre+'\', \''+row.segundo_nombre+'\', \''+row.ap_paterno+'\', \''+row.ap_materno+'\')" class="btn btn-info btn-sm ">Historial Citas</button> ' +
+                                    `<div class="form-check">
+                                        <input class="form-check-input check-reserva" type="checkbox" value="${row.id_usuario}" data-nombre_paciente="${row.primer_nombre} ${row.segundo_nombre} ${row.ap_paterno} ${row.ap_materno}" data-fk_usuario="${row.id_usuario}" id="check_${row.id_usuario}">
+                                        <label class="form-check-label" for="check_${row.id_usuario}">
+                                            Crear Reserva
+                                        </label>
+                                    </div>`;
+                                    
                         }
                     },
                 ],
@@ -3901,7 +3921,15 @@ function borrar_user_paciente(id, pac_primer_nombre, pac_segundo_nombre){
                                 render: function(data, type, row) {
                                     return  '<button type="button" data-id="'+row.id_usuario+'"  id="btn_editar_pac_adm" onclick="editar_paciente('+row.id_usuario+', \''+row.username+'\', \''+row.email+'\', \''+row.primer_nombre+'\', \''+row.segundo_nombre+'\', \''+row.ap_paterno+'\', \''+row.ap_materno+'\',\''+row.edad+'\', \''+row.sexo+'\', \''+row.rut+'\', \''+row.fono+'\', \''+escapeQuotes(row.region)+'\', \''+row.comuna+'\', \''+row.vivienda+'\', \''+row.num_vivienda+'\')" class="btn btn-warning btn-sm editar-btn">Editar</button> ' +
                                             '<button type="button" data-id="'+row.id_usuario+'" id="btn_borrar_pac_adm" onclick="borrar_user_paciente('+row.id_usuario+', \''+row.primer_nombre+'\', \''+row.segundo_nombre+'\', \''+row.ap_paterno+'\', \''+row.ap_materno+'\')" class="btn btn-danger btn-sm borrar-btn">Borrar</button> ' +
-                                            '<button type="button" data-id="'+row.id_usuario+'" id="btn_historial_pac_adm" onclick="historial_user_paciente('+row.id_usuario+', \''+row.primer_nombre+'\', \''+row.segundo_nombre+'\', \''+row.ap_paterno+'\', \''+row.ap_materno+'\')" class="btn btn-info btn-sm ">Historial Citas</button> ';
+                                            '<button type="button" data-id="'+row.id_usuario+'" id="btn_historial_pac_adm" onclick="historial_user_paciente('+row.id_usuario+', \''+row.primer_nombre+'\', \''+row.segundo_nombre+'\', \''+row.ap_paterno+'\', \''+row.ap_materno+'\')" class="btn btn-info btn-sm ">Historial Citas</button> ' +
+                                            '<button type="button" data-id="'+row.id_usuario+'" id="btn_crear_cita" onclick="crear_cita('+row.id_usuario+', \''+row.primer_nombre+'\', \''+row.segundo_nombre+'\', \''+row.ap_paterno+'\', \''+row.ap_materno+'\')" class="btn btn-success btn-sm ">Crear Cita</button> ' + 
+                                            `<div class="form-check">
+                                                <input class="form-check-input check-reserva" type="checkbox" value="${row.id_usuario}" data-nombre_paciente="${row.primer_nombre} ${row.segundo_nombre} ${row.ap_paterno} ${row.ap_materno}" data-fk_usuario="${row.id_usuario}" id="check_${row.id_usuario}">
+                                                <label class="form-check-label" for="check_${row.id_usuario}">
+                                                    Crear Reserva
+                                                </label>
+                                            </div>`;
+                                            
                                 }
                             },
                         ],
@@ -4523,6 +4551,7 @@ function moda_mostrar_informacion_cita_calendar(eventTitle, paciente_nombre, eve
 function paciente_nombre_clinica_paciente_registrado(){
     //
     let paciente_registrado = document.getElementById("paciente_registrado")
+    paciente_registrado.setAttribute("data-fk_usuario", fk_usuario);
     //
     paciente_registrado.innerHTML = "<option value='0' selected>Nombre Paciente</option>";
     // Evitar múltiples peticiones si ya hay datos
@@ -4540,10 +4569,9 @@ function paciente_nombre_clinica_paciente_registrado(){
         const esp = response.data.pacientes;
         //
         esp.forEach(element => {
-            console.log(element)
             // Crear un NUEVO elemento option en cada iteración
             const elegir_especialidad = document.createElement("option");
-            elegir_especialidad.value = element.id_usuario; // Usar ID como valor (mejor práctica)
+            elegir_especialidad.value = element.id_usuario; // Usar ID como valor.
             elegir_especialidad.textContent = element.primer_nombre + ' ' + element.segundo_nombre + ' ' + element.ap_paterno + ' ' + element.ap_materno;
             paciente_registrado.appendChild(elegir_especialidad);
         });
@@ -4586,7 +4614,6 @@ function abrir_modal_nueva_cita_pa_registrado(fechaFormateada){
     });
     // Escucha el evento de cambio (opcional, si necesitas que se detecte al seleccionar una opción)
     let reserva_adm_pac_registrado_especialidad = document.getElementById("reserva_adm_pac_registrado_esp").value
-    console.log(reserva_adm_pac_registrado_especialidad)
     // Escucha el evento de cambio (opcional, si necesitas que se detecte al seleccionar una opción)
     let opcion_reserva_adm_pac_registrado_especialidad = document.getElementById("reserva_adm_pac_registrado_esp")
     Array.from(opcion_reserva_adm_pac_registrado_especialidad.options).forEach(option => {
@@ -4615,17 +4642,14 @@ function abrir_modal_nueva_cita_pa_registrado(fechaFormateada){
         alert_info.removeChild(alert_info.firstChild);
     }
     // Crear un nuevo elemento (por ejemplo, un div)
-    let fk_usuario = document.getElementById("paciente_registrado").value
-    let solo_paciente = document.getElementById("paciente_registrado")
-    // Obtén el índice del option seleccionado
-    let selectedIndex = solo_paciente.selectedIndex;
-    // Obtén el innerText del option seleccionado
-    let selectedText = solo_paciente.options[selectedIndex].innerText;
-    
+    let nombre_paciente = document.getElementById("paciente_registrado").value
+    console.log(nombre_paciente)
+    let paciente_registrado = document.getElementById("paciente_registrado")
+    let fk_usuario = paciente_registrado.getAttribute("data-fk_usuario");
     let div_nombre_paciente = document.createElement("div");
     div_nombre_paciente.classList = "alert alert-success"
     div_nombre_paciente.role = "alert"
-    div_nombre_paciente.innerText = "Nombre Paciente: " + selectedText
+    div_nombre_paciente.innerText = "Nombre Paciente: " + nombre_paciente
     alert_info.appendChild(div_nombre_paciente);
     // Crear un nuevo elemento (por ejemplo, un div)
     let div_alert_nombre_clinica = document.createElement("div");
@@ -4677,7 +4701,7 @@ function abrir_modal_nueva_cita_pa_registrado(fechaFormateada){
     let div_valor_reserva = document.createElement("div");
     div_valor_reserva.classList = "alert alert-primary"
     div_valor_reserva.id = "valor_esp"
-    div_valor_reserva.setAttribute("role", "alert"); // este también hay que setearlo correctamente
+    div_valor_reserva.setAttribute("role", "alert");
     div_valor_reserva.setAttribute("data-valoresp", valor_especialidad);
     div_valor_reserva.innerText = "Valor Cita: $" + valor_especialidad
     alert_info.appendChild(div_valor_reserva);
@@ -4695,97 +4719,7 @@ function abrir_modal_nueva_cita_pa_registrado(fechaFormateada){
     //nueva_cita_pac_registrado(fk_usuario, nombre_clinica ,data_comuna ,direccion_clinica, especialidad ,nombre_doctor ,fechaFormateada)
 }
 // Enviar información sobre la nueva cita al paciente registrado.
-// function crearCita(){
-//     const token = sessionStorage.getItem('token');
-//     //
-
-//     let btn_crear_cita_pac_registrado_panel_adm = document.getElementById("btn_crear_cita_pac_registrado_panel_adm")
-//     let fk_usuario = btn_crear_cita_pac_registrado_panel_adm.getAttribute("data-fk_usuario")
-//     let nombre_clinica = btn_crear_cita_pac_registrado_panel_adm.getAttribute("data-nombre_clinica")
-//     let data_comuna = btn_crear_cita_pac_registrado_panel_adm.getAttribute("data-comuna")
-//     let direccion_clinica = btn_crear_cita_pac_registrado_panel_adm.getAttribute("data-direccion_clinica")
-//     let especialidad = btn_crear_cita_pac_registrado_panel_adm.getAttribute("data-especialidad")
-//     let nombre_doctor = btn_crear_cita_pac_registrado_panel_adm.getAttribute("data-nombre_doctor")
-//     let  valor_especialidad = btn_crear_cita_pac_registrado_panel_adm.getAttribute("data-valor_especialidad")
-//     let fechaFormateadas = btn_crear_cita_pac_registrado_panel_adm.getAttribute("data-fechaFormateada")
-//     const fechaInicial = "T-03:00";
-//     // // Crear un objeto de fecha.
-//     const fechaBase = new Date(fechaFormateadas);
-//     // // Ajustar la hora de acuerdo al huso horario local
-//     let opcionesFecha = { timeZone: "America/Santiago", hour12: false };
-//     // //const fechaFormateada = fechaBase.toLocaleDateString("es-CL", opcionesFecha);
-//     const horaFormateada = fechaBase.toLocaleTimeString("es-CL", opcionesFecha);
-//     // // Sumar una hora adicional (si es necesario)
-//     fechaBase.setHours(fechaBase.getHours() + 1);
-//     const horaConUnaHoraMas = fechaBase.toLocaleTimeString("es-CL", opcionesFecha);
-//     // Creamos el array de objetos.
-//     let datos = {
-//         'fecha_reserva': fechaFormateadas,
-//         'especialidad': especialidad,
-//         'nombre_doctor': nombre_doctor,
-//         'comuna_clinica': data_comuna,
-//         'fk_usuario': fk_usuario,
-//         'direccion_clinica': direccion_clinica,
-//         'nombre_clinica': nombre_clinica,
-//         'hora_inicio': horaFormateada,
-//         'hora_termino': horaConUnaHoraMas,
-//         'valor_especialidad': valor_especialidad,
-//     }
-//     console.warn(datos)
-//     //
-//     axios.post(`https://jacruces91.pythonanywhere.com/paciente/crear_reserva_panel_admin`, datos, {
-//         headers: {
-//             'Authorization': `Token ${token}`
-//         }
-//     })
-//     .then(function (response) {
-//         // 
-//         if (response.status == 200) {
-//             console.log(response.data.pacientes)
-//             response.data.pacientes.forEach(element => {
-//                 if (calendar) {
-//                     calendar.addEvent({
-//                         title: element.especialidad,
-//                         start: element.hora_inicio,
-//                         end: element.hora_termino,
-//                         // extendedProps: {
-//                         //     nombre_paciente: nombre_clinica
-//                         // }
-//                     });
-//                 }
-//                 calendar.refetchEvents();
-//             });
-//             //
-//             Swal.fire({
-//                 title: "Cita Registrada Correctamente",
-//                 text: "Cita Generada",
-//                 icon: "success"
-//             });
-//         }
-//     })
-//     .catch(error => {
-//         if (error.response) {
-//             console.log('Error Response:', error.response.data);
-//             console.log('Error Status:', error.response.status);
-//             console.log('Error Headers:', error.response.headers);
-//             if (error.response.status == 400){
-//                 Swal.fire({
-//                     title: "Error",
-//                     text: "El usuario ya tiene una cita con esa especialidad",
-//                     icon: "error"
-//                 });
-//             }
-//             if (error.response.data.error == 2){
-//                 Swal.fire({
-//                     title: "Error",
-//                     text: "Falta seleccionar la cantidad de cuotas.",
-//                     icon: "error"
-//                 });
-//             }
-//         }
-//     });
-// }
-// Función para crear cita (MODIFICADA)
+// let reloadTimeoutId = null;
 function crearCita() {
     const token = sessionStorage.getItem('token');
     // código para obtener datos.
@@ -4821,6 +4755,7 @@ function crearCita() {
         'hora_termino': horaConUnaHoraMas,
         'valor_especialidad': valor_especialidad,
     }
+    console.log(datos)
     // axios.post(`https://jacruces91.pythonanywhere.com/paciente/crear_reserva_panel_admin`, datos, {
     console.warn(datos)
     axios.post(`${API_BASE_URL}/paciente/crear_reserva_panel_admin/`, datos, {
@@ -4833,6 +4768,12 @@ function crearCita() {
             
             Swal.fire("Éxito", "Cita registrada correctamente", "success");
             $('#modal_nueva_cita_pac_registrado').modal('hide'); // Cerrar modal
+            // if (reloadTimeoutId) {
+            //     clearTimeout(reloadTimeoutId);
+            // }
+            // reloadTimeoutId = setTimeout(() => {
+            //     window.location.reload();
+            // }, 3000);
         }
     })
     .catch(error => {
@@ -6595,7 +6536,6 @@ function desc_delete(id, nom_desc){
                         console.log(element.username)
                         arr.push(element)
                     });
-                    console.warn(arr)
                     //
                     var table = $('#tabla_info_descuento').DataTable({
                         responsive: true,
@@ -7017,3 +6957,36 @@ function cerrar_session(){
         }
     });
 }
+// ---------------------------------------------------------------------
+// ------------------- función onchange para los checkboc al momento 
+// de seleccionar a un paciente y crear una reserva ---------------------
+// Creamos el OnChange con el nombre de las clases pára activar y desactivar los checkbox.
+$(document).on('change', '.check-reserva', function() {
+    const estaMarcado = $(this).is(':checked');
+    const actual = this;
+
+    $('.check-reserva').each(function() {
+        if (this !== actual) {
+            $(this).prop('disabled', estaMarcado);
+            if (estaMarcado) {
+                $(this).prop('checked', false);
+            }
+        }
+    });
+    // 
+    if (estaMarcado) {
+        const check_paciente = $(this).val();
+        let fk_usuario = $(this).data('fk_usuario');
+        let nombre_paciente = $(this).data('nombre_paciente');
+        console.log(`fk_usuario: ${fk_usuario}`);
+        let nombrePaciente = document.getElementById("paciente_registrado");
+        nombrePaciente.readOnly = true;
+        nombrePaciente.value = nombre_paciente;
+        let fk_usuario_reg_res = nombrePaciente.setAttribute('data-fk_usuario', fk_usuario);
+        console.log(`Paciente seleccionado: ${nombre_paciente}`);
+    } else {
+        document.getElementById("paciente_registrado").value = '';
+        document.getElementById("paciente_registrado").readOnly = false;
+        console.log('No hay pacientes seleccionados.');
+    }
+});
