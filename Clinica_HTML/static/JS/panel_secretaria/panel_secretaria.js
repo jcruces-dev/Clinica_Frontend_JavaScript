@@ -7,7 +7,6 @@ function click_seccion(){
             e.preventDefault(); // Evita recargar si es un enlace
             
             //let pru = e.getAttribute("data-name")
-            console.log(item)
             // Remueve la clase de TODOS los elementos del menú
             menuItems.forEach(a => {
                 a.classList.remove('active-item');
@@ -319,7 +318,6 @@ function editar_secretaria_panel_secre(id_user, username,primer_nombre, segundo_
     let edit_sexo = document.getElementsByName("sexo")
     edit_sexo.forEach(radio => {
         if (radio.value === sexo) {
-            console.log(radio)
                 radio.checked = true;
             }
     });
@@ -375,7 +373,6 @@ function enviar_datos_sec(){
         'rut':rut_secret,
         'fono':fono_secret,
     }
-    console.log(datos)
     let arr = []
     axios.put(`${API_BASE_URL}/secretaria/update_panel_secretaria/${id_user}/`,datos, {
         headers: {
@@ -392,7 +389,6 @@ function enviar_datos_sec(){
                 title: "Editado Correctamente",
                 text: "Datos editado correctamente",
             });
-            console.log(response.data.cerrar_session)
             if (response.data.cerrar_session === 1) {
                 // Eliminar sesión
                 sessionStorage.clear(); // Si usas sessionStorage
@@ -400,10 +396,8 @@ function enviar_datos_sec(){
                 window.location.href = '/';
             }
             //
-            console.log(response.data.secretarias)
             let secretarias = response.data.secretarias
             secretarias.forEach(element => {
-                console.log(element.username)
                 arr.push(element)
             });
             console.warn(arr)
@@ -611,7 +605,13 @@ function obtener_pac_todo(){
                                 '${escape(row.region)}',
                                 '${escape(row.comuna)}',
                                 '${escape(row.num_vivienda)}'
-                            )">Editar</button>`;
+                            )">Editar</button>` + 
+                            `<div class="form-check">
+                                <input class="form-check-input check-reserva" type="checkbox" value="${row.id_usuario}" data-nombre_paciente="${row.primer_nombre} ${row.segundo_nombre} ${row.ap_paterno} ${row.ap_materno}" data-fk_usuario="${row.id_usuario}" id="check_${row.id_usuario}">
+                                <label class="form-check-label" for="check_${row.id_usuario}">
+                                    Crear Reserva
+                                </label>
+                            </div>`;
                     }
                 },
                 { 
@@ -763,7 +763,6 @@ function edit_pac_secretaria_panel_sec(id_user, primer_nombre,segundo_nombre,ap_
     let adm_paciente_tipo_vivienda = document.getElementsByName("edit_secret_paciente_tipo_vivienda")
     adm_paciente_tipo_vivienda.forEach(radio => {
         if (radio.value === vivienda) {
-            console.log(radio)
                 radio.checked = true;
             }
     });
@@ -772,7 +771,6 @@ function edit_pac_secretaria_panel_sec(id_user, primer_nombre,segundo_nombre,ap_
     let edit_sexo = document.getElementsByName("edit_secret_paciente_sexo")
     edit_sexo.forEach(radio => {
         if (radio.value === sexo) {
-            console.log(radio)
                 radio.checked = true;
             }
     });
@@ -820,7 +818,6 @@ function edit_panel_sec_paciente(){
     let adm_paciente_num_vivienda = document.getElementById("edit_secret_paciente_num_vivienda").value
     //------ Fin Select dinámico, esta es la manera de recorrer el select y obtener el valorInput Comuna.
     let comuna = document.getElementById("edit_pac_comuna").value
-    console.log(comuna)
     //------- Valor Radio Button Vivienda---------
     let vivienda = document.getElementsByName("edit_secret_paciente_tipo_vivienda")
     let valor_vivienda;
@@ -838,14 +835,12 @@ function edit_panel_sec_paciente(){
             valor_radio = radio.value;
         }
     });
-    console.log(valor_radio)
     //------- Fin Valor Radio Button Sexo --------
     //---------------------- Fin Sexo ----------------
     //------- Valor Radio Button Sexo ---------
     //-------------------- Select dinámico, esta es la manera de recorrer el select y obtener el valorInput Región.
     let id_region = document.getElementById("edit_pac_region").value
     let region = document.getElementById("region_" + id_region).getAttribute("data-region")
-    console.log(region)
     //
     let datos = {
         'id_usuario': id,
@@ -947,7 +942,6 @@ function info_pac_secretaria_panel_sec(id){
         // 
         console.log(typeof(response.data.reserva))
         let datos = response.data.reserva
-        console.log(datos)
         datos.forEach(element => {
             arr.push(element)
         });
@@ -1327,7 +1321,6 @@ function buscar_ciudad(){
             let comuna = document.getElementById("comuna")
             let comuna_s = comuna.querySelectorAll("option")
             comuna_s.forEach(o =>{
-                //console.log(o.id)
                 if (o.id != 1) {
                     o.remove()
                 }
@@ -1338,11 +1331,9 @@ function buscar_ciudad(){
             elegir_comuna.innerText = ciudades_1[index]
             comuna.appendChild(elegir_comuna)
             comuna_s.forEach(o =>{
-                //console.log(o.id)
                 if (o.id != 2) {
                     o.remove()
                 }
-                //o.remove()
             });
         }
     }
@@ -1353,11 +1344,9 @@ function buscar_ciudad(){
             let comuna = document.getElementById("comuna")
             let comuna_s = comuna.querySelectorAll("option")
             comuna_s.forEach(o =>{
-                //console.log(o.id)
                 if (o.id != 2) {
                     o.remove()
                 }
-                //o.remove()
             });
             let elegir_comuna = document.createElement("option")
             const element = ciudades_2[index];
@@ -1375,11 +1364,9 @@ function buscar_ciudad(){
             let comuna = document.getElementById("comuna")
             let comuna_s = comuna.querySelectorAll("option")
             comuna_s.forEach(o =>{
-                //console.log(o.id)
                 if (o.id != 3) {
                     o.remove()
                 }
-                //o.remove()
             });
             let elegir_comuna = document.createElement("option")
             const element = ciudades_3[index];
@@ -1398,11 +1385,9 @@ function buscar_ciudad(){
             let comuna = document.getElementById("comuna")
             let comuna_s = comuna.querySelectorAll("option")
             comuna_s.forEach(o =>{
-                //console.log(o.id)
                 if (o.id != 4) {
                     o.remove()
                 }
-                //o.remove()
             });
             let elegir_comuna = document.createElement("option")
             const element = ciudades_4[index];
@@ -1421,11 +1406,9 @@ function buscar_ciudad(){
             let comuna = document.getElementById("comuna")
             let comuna_s = comuna.querySelectorAll("option")
             comuna_s.forEach(o =>{
-                //console.log(o.id)
                 if (o.id != 5) {
                     o.remove()
                 }
-                //o.remove()
             });
             let elegir_comuna = document.createElement("option")
             const element = ciudades_5[index];
@@ -1444,11 +1427,9 @@ function buscar_ciudad(){
             let comuna = document.getElementById("comuna")
             let comuna_s = comuna.querySelectorAll("option")
             comuna_s.forEach(o =>{
-                //console.log(o.id)
                 if (o.id != 6) {
                     o.remove()
                 }
-                //o.remove()
             });
             let elegir_comuna = document.createElement("option")
             const element = ciudades_6[index];
@@ -1467,11 +1448,9 @@ function buscar_ciudad(){
             let comuna = document.getElementById("comuna")
             let comuna_s = comuna.querySelectorAll("option")
             comuna_s.forEach(o =>{
-                //console.log(o.id)
                 if (o.id != 7) {
                     o.remove()
                 }
-                //o.remove()
             });
             let elegir_comuna = document.createElement("option")
             const element = ciudades_7[index];
@@ -1489,11 +1468,9 @@ function buscar_ciudad(){
             let comuna = document.getElementById("comuna")
             let comuna_s = comuna.querySelectorAll("option")
             comuna_s.forEach(o =>{
-                //console.log(o.id)
                 if (o.id != 8) {
                     o.remove()
                 }
-                //o.remove()
             });
             let elegir_comuna = document.createElement("option")
             const element = ciudades_8[index];
@@ -1511,11 +1488,9 @@ function buscar_ciudad(){
             let comuna = document.getElementById("comuna")
             let comuna_s = comuna.querySelectorAll("option")
             comuna_s.forEach(o =>{
-                //console.log(o.id)
                 if (o.id != 9) {
                     o.remove()
                 }
-                //o.remove()
             });
             let elegir_comuna = document.createElement("option")
             const element = ciudades_9[index];
@@ -1533,11 +1508,9 @@ function buscar_ciudad(){
             let comuna = document.getElementById("comuna")
             let comuna_s = comuna.querySelectorAll("option")
             comuna_s.forEach(o =>{
-                //console.log(o.id)
                 if (o.id != 10) {
                     o.remove()
                 }
-                //o.remove()
             });
             let elegir_comuna = document.createElement("option")
             const element = ciudades_10[index];
@@ -1555,11 +1528,9 @@ function buscar_ciudad(){
             let comuna = document.getElementById("comuna")
             let comuna_s = comuna.querySelectorAll("option")
             comuna_s.forEach(o =>{
-                //console.log(o.id)
                 if (o.id != 11) {
                     o.remove()
                 }
-                //o.remove()
             });
             let elegir_comuna = document.createElement("option")
             const element = ciudades_11[index];
@@ -1577,11 +1548,9 @@ function buscar_ciudad(){
             let comuna = document.getElementById("comuna")
             let comuna_s = comuna.querySelectorAll("option")
             comuna_s.forEach(o =>{
-                //console.log(o.id)
                 if (o.id != 12) {
                     o.remove()
                 }
-                //o.remove()
             });
             let elegir_comuna = document.createElement("option")
             const element = ciudades_12[index];
@@ -1599,11 +1568,9 @@ function buscar_ciudad(){
             let comuna = document.getElementById("comuna")
             let comuna_s = comuna.querySelectorAll("option")
             comuna_s.forEach(o =>{
-                //console.log(o.id)
                 if (o.id != 13) {
                     o.remove()
                 }
-                //o.remove()
             });
             let elegir_comuna = document.createElement("option")
             const element = ciudades_13[index];
@@ -1620,11 +1587,9 @@ function buscar_ciudad(){
             let comuna = document.getElementById("comuna")
             let comuna_s = comuna.querySelectorAll("option")
             comuna_s.forEach(o =>{
-                //console.log(o.id)
                 if (o.id != 14) {
                     o.remove()
                 }
-                //o.remove()
             });
             let elegir_comuna = document.createElement("option")
             const element = ciudades_13[index];
@@ -1641,11 +1606,9 @@ function buscar_ciudad(){
             let comuna = document.getElementById("comuna")
             let comuna_s = comuna.querySelectorAll("option")
             comuna_s.forEach(o =>{
-                //console.log(o.id)
                 if (o.id != 15) {
                     o.remove()
                 }
-                //o.remove()
             });
             let elegir_comuna = document.createElement("option")
             const element = ciudades_13[index];
@@ -1663,11 +1626,9 @@ function buscar_ciudad(){
             let comuna = document.getElementById("comuna")
             let comuna_s = comuna.querySelectorAll("option")
             comuna_s.forEach(o =>{
-                //console.log(o.id)
                 if (o.id != 16) {
                     o.remove()
                 }
-                //o.remove()
             });
             let elegir_comuna = document.createElement("option")
             const element = ciudades_16[index];
@@ -1724,7 +1685,6 @@ function secret_registrar_paciente(){
     //------- Fin Valor Radio Button Vivienda ---------
     //-------------------- Select dinámico, esta es la manera de recorrer el select y obtener el valorInput Región.
     let id_region = document.getElementById("region").value
-    console.log(id_region)
     let region = null
     if (id_region == 0) {
         Swal.fire({
@@ -1758,7 +1718,6 @@ function secret_registrar_paciente(){
         'region': region ,
         'comuna': comuna ,
     }
-    console.log(datos)
     axios.post(`${API_BASE_URL}/paciente/crear_paciente/`,datos, {
         headers: {
             'Authorization': `Token ${token}`
@@ -1776,7 +1735,6 @@ function secret_registrar_paciente(){
             //console.warn(response.data.grupos[0])
             let paciente = response.data.pacientes
             paciente.forEach(element => {
-                console.log(element.username)
                 arr.push(element)
             });
             console.warn(arr)
@@ -1828,7 +1786,13 @@ function secret_registrar_paciente(){
                                     '${escape(row.region)}',
                                     '${escape(row.comuna)}',
                                     '${escape(row.num_vivienda)}'
-                                )">Editar</button>`;
+                                )">Editar</button>` +
+                                `<div class="form-check">
+                                    <input class="form-check-input check-reserva" type="checkbox" value="${row.id_usuario}" data-nombre_paciente="${row.primer_nombre} ${row.segundo_nombre} ${row.ap_paterno} ${row.ap_materno}" data-fk_usuario="${row.id_usuario}" id="check_${row.id_usuario}">
+                                    <label class="form-check-label" for="check_${row.id_usuario}">
+                                        Crear Reserva
+                                    </label>
+                                </div>`;
                         }
                     },
                     { 
@@ -1919,7 +1883,6 @@ function paciente_nombre_clinica_paciente_registrado(){
         const esp = response.data.pacientes;
         //
         esp.forEach(element => {
-            console.log(element)
             // Crear un NUEVO elemento option en cada iteración
             const elegir_especialidad = document.createElement("option");
             elegir_especialidad.value = element.id_usuario; // Usar ID como valor (mejor práctica)
@@ -1985,9 +1948,7 @@ function valor_select_esp_adm_pac_registrado(){
     const token = sessionStorage.getItem('token');
     //
     let select_adm_com_clin_pac = document.getElementById("select_adm_com_clin_pac_registrado").value
-    console.log(select_adm_com_clin_pac)
     let select_especialidad = document.getElementById("reserva_adm_pac_registrado_especialidad").value
-    console.log(select_especialidad)
     let select_adm_esp_pac = document.getElementById("select_adm_esp_pac_registrado");
     // // Reiniciar el select de "Doctor" a su estado por defecto
     select_adm_esp_pac.innerHTML = '<option selected>Doctor</option>';
@@ -2015,7 +1976,6 @@ function valor_select_esp_adm_pac_registrado(){
         const esp = response.data.doctores;
         //
         esp.forEach(element => {
-            console.log(element)
             // Crear un NUEVO elemento option en cada iteración
             const elegir_especialidad = document.createElement("option");
             elegir_especialidad.value = element.id_doc_user; // Usar ID como valor (mejor práctica)
@@ -2034,7 +1994,6 @@ function valor_select_esp_adm_pac_registrado(){
 //
 function comuna_clinica_paciente_registrado(){
     let select_comuna = document.getElementById("select_adm_com_clin_pac_registrado")
-    console.log(select_comuna)
     // // Reiniciar el select de "Doctor" a su estado por defecto
     select_comuna.innerHTML = '<option selected>Comuna</option>';
     // // Evitar múltiples peticiones si ya hay datos
@@ -2086,13 +2045,9 @@ function reserva_calendar_pac_registrado(){
     const token = sessionStorage.getItem('token');
     //
     let select_adm_com_clin_pac = document.getElementById("select_adm_com_clin_pac_registrado").value
-    console.log(select_adm_com_clin_pac)
     let select_especialidad = document.getElementById("reserva_adm_pac_registrado_especialidad").value
-    console.log(select_especialidad)
     let select_adm_esp_pac = document.getElementById("select_adm_esp_pac_registrado").value;
-    console.log(select_adm_esp_pac)
     let id_usuario = document.getElementById("paciente_registrado").value
-    console.log(id_usuario)
     if (select_adm_com_clin_pac == 0 || select_especialidad == 0 || select_adm_esp_pac == 0 || id_usuario == 0) {
         Swal.fire({
             icon: "error",
@@ -2107,7 +2062,6 @@ function reserva_calendar_pac_registrado(){
             'id_usuario_doctor': select_adm_esp_pac,
             'id_usuario': id_usuario
         }
-        console.log(datos)
         // Full Callendar.
         let request_calendar = `${API_BASE_URL}/paciente/reserva_paciente_registrado/`
         //let request_calendar = '../../JS/events.json'
@@ -2158,7 +2112,6 @@ function reserva_calendar_pac_registrado(){
                         reserva_uuid: `${paciente.reserva_uuid}`,
                         nombre_paciente: `${paciente.nombre_paciente}`,
                     }));
-                    console.log(events)
                     successCallback(events)
                 })
                 .catch(function(error){
@@ -2249,8 +2202,6 @@ function reserva_calendar_pac_registrado(){
                 today.setHours(0, 0, 0, 0); // Ignorar la hora
                 let cellDate = new Date(dayCellContent.date);
                 cellDate.setHours(0, 0, 0, 0);
-                ///console.log(cellDate)
-                console.log(today)
                 // Solo cambia el color pero permite eventos
                 if (cellDate < today) {
                     return {
@@ -2335,17 +2286,21 @@ function abrir_modal_nueva_cita_pa_registrado(fechaFormateada){
         alert_info.removeChild(alert_info.firstChild);
     }
     // Crear un nuevo elemento (por ejemplo, un div)
-    let fk_usuario = document.getElementById("paciente_registrado").value
+    let nombre_paciente = document.getElementById("paciente_registrado").value
+    let obtener_fk = document.getElementById("paciente_registrado")
+    let fk_usuario = obtener_fk.getAttribute("data-fk_usuario")
     let solo_paciente = document.getElementById("paciente_registrado")
+    console.log(solo_paciente)
+    
     // Obtén el índice del option seleccionado
-    let selectedIndex = solo_paciente.selectedIndex;
+    // let selectedIndex = solo_paciente.selectedIndex;
     // Obtén el innerText del option seleccionado
-    let selectedText = solo_paciente.options[selectedIndex].innerText;
+    // let selectedText = solo_paciente.options[selectedIndex].innerText;
     
     let div_nombre_paciente = document.createElement("div");
     div_nombre_paciente.classList = "alert alert-success"
     div_nombre_paciente.role = "alert"
-    div_nombre_paciente.innerText = "Nombre Paciente: " + selectedText
+    div_nombre_paciente.innerText = "Nombre Paciente: " + nombre_paciente
     alert_info.appendChild(div_nombre_paciente);
     // Crear un nuevo elemento (por ejemplo, un div)
     let div_alert_nombre_clinica = document.createElement("div");
@@ -2415,16 +2370,13 @@ function abrir_modal_nueva_cita_pa_registrado(fechaFormateada){
         'hora_inicio': horaInicio,
         'hora_termino': horaFin
     }
+    console.log(boton.datos)
 }
 // Enviar información sobre la nueva cita al paciente registrado.
 function nueva_cita_pac_registrado(){
     let buton = document.getElementById("btn_crear_cita_pac_registrado_panel_adm")
     let datos = buton.datos;
-    console.log("Ojo acá.....")
-    console.log("Datos recibidos:", datos);
     const token = sessionStorage.getItem('token');
-    console.warn(token)
-    console.warn(datos)
     //http://127.0.0.1:8000/
     // http://127.0.0.1:8000/paciente/crear_reserva_pac_registrado_secretaria/
     // axios.post(`https://jacruces91.pythonanywhere.com/paciente/crear_reserva_pac_registrado_secretaria`, datos, {
@@ -2436,7 +2388,6 @@ function nueva_cita_pac_registrado(){
     .then(function (response) {
         // 
         if (response.status = 200) {
-            console.log(response.data.pacientes)
             response.data.pacientes.forEach(element => {
                 if (calendar) {
                     calendar.addEvent({
@@ -3036,3 +2987,36 @@ function cerrar_session(){
         }
     });
 }
+// ---------------------------------------------------------------------
+// ------------------- función onchange para los checkboc al momento 
+// de seleccionar a un paciente y crear una reserva ---------------------
+// Creamos el OnChange con el nombre de las clases pára activar y desactivar los checkbox.
+$(document).on('change', '.check-reserva', function() {
+    const estaMarcado = $(this).is(':checked');
+    const actual = this;
+
+    $('.check-reserva').each(function() {
+        if (this !== actual) {
+            $(this).prop('disabled', estaMarcado);
+            if (estaMarcado) {
+                $(this).prop('checked', false);
+            }
+        }
+    });
+    // 
+    if (estaMarcado) {
+        const check_paciente = $(this).val();
+        let fk_usuario = $(this).data('fk_usuario');
+        let nombre_paciente = $(this).data('nombre_paciente');
+        console.log(`fk_usuario: ${fk_usuario}`);
+        let nombrePaciente = document.getElementById("paciente_registrado");
+        nombrePaciente.readOnly = true;
+        nombrePaciente.value = nombre_paciente;
+        let fk_usuario_reg_res = nombrePaciente.setAttribute('data-fk_usuario', fk_usuario);
+        console.log(`Paciente seleccionado: ${nombre_paciente}`);
+    } else {
+        document.getElementById("paciente_registrado").value = '';
+        document.getElementById("paciente_registrado").readOnly = false;
+        console.log('No hay pacientes seleccionados.');
+    }
+});
